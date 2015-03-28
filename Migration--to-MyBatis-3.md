@@ -24,7 +24,8 @@ Change to use `<select>, <update>, <delete> `by inspecting the SQL inside
 ## <select> useCache by default is true. 
 set useCache="false" for select <select>
 
-##parameterMap
+##parameterMap is still supported
+"class" attribute is changed to "type"
 
 `<parameterMap id="addAdminBookmarkMap" class="AdminBookmarkVO">`
 `to `
