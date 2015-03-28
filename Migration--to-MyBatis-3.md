@@ -31,39 +31,38 @@ changed to
 ## parameterClass change to parameterType
 `parameterClass="map" changed to parameterType="map"`
 
-## dynamic iterate changes to foreach
+## dynamic iterate changes to "foreach"
 before:
-```<dynamic prepend="IN">
+```
+<dynamic prepend="IN">
    <iterate property="appAdminIDs" open="(" close=")" conjunction=",">
     #appAdminIDs[]#
   </iterate>
-</dynamic>`
+</dynamic>
 ```
 After:
-
-```IN
+```
+IN
 <foreach item="item" index="index" collection="appAdminIDs" open="(" separator="," close=")">
     #{item}
 </foreach>
 ```
 
-## 'class' in resultMap changed to 'type'
-
+## "class" attribute in resultMap changed to "type"
 new:
 ```
-<resultMap type="AdminQuickCommand" id="adminQuickCommandsResult">```
+<resultMap type="AdminQuickCommand" id="adminQuickCommandsResult">
+```
 
 
-## groupBy in the resultMap.
+## "groupBy" in the resultMap
 ```
 <resultMap id="StudentCustomColResultMap" type="StudentVOX" groupBy="studentID">
  <result property="studentID" column="stud_id" jdbcType="VARCHAR"/>
  result property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap" />
 </resultMap>
 ```
-
 change to 
-
 ```
 <resultMap id="StudentCustomColResultMap" type="StudentVOX">
    <id property="studentID" column="stud_id" jdbcType="VARCHAR"/>
@@ -71,13 +70,10 @@ change to
 </resultMap>
 ```
 
-
 ## Inline parameters
-`#value#` `is now:` `#{value}`
-`#domainID:VARCHAR#`  is  changed to    `#{domainID,jdbcType=VARCHAR}`
-
-ex:
-`#domainID:VARCHAR# --> #{domainID,jdbcType=VARCHAR}`
+* `#value#` `is now:` `#{value}`
+* `#domainID:VARCHAR#`  is  changed to    `#{domainID,jdbcType=VARCHAR}`
+* `#domainID:VARCHAR# --> #{domainID,jdbcType=VARCHAR}`
 
 ## jdbcType changes
 jdbcType="ORACLECURSOR" is now: jdbcType="CURSOR"
