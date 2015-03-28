@@ -73,7 +73,6 @@ change to
 ## Inline parameters
 * `#value#` `is now:` `#{value}`
 * `#domainID:VARCHAR#`  is  changed to    `#{domainID,jdbcType=VARCHAR}`
-* `#domainID:VARCHAR# --> #{domainID,jdbcType=VARCHAR}`
 
 ## jdbcType changes
 jdbcType="ORACLECURSOR" is now: jdbcType="CURSOR"
