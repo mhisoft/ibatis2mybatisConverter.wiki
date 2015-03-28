@@ -9,7 +9,8 @@ The ibatis header:
 <!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
 ```
 is changed to 
-```<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+```
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 ```
 
 The root node `<sqlMap>` is changed to  `<mapper>`
@@ -23,40 +24,28 @@ set useCache="false" for select <select>
 
 ##parameterMap is still supported
 "class" attribute is changed to "type"
-```
-<parameterMap id="addAdminBookmarkMap" class="AdminBookmarkVO">
-```
-to
-```
-<parameterMap id="addAdminBookmarkMap" type="AdminBookmarkVO">
-```
-
+`<parameterMap id="addAdminBookmarkMap" class="AdminBookmarkVO">`
+changed to 
+`<parameterMap id="addAdminBookmarkMap" type="AdminBookmarkVO">`
 
 ## parameterClass change to parameterType
-
 `parameterClass="map" changed to parameterType="map"`
 
-
-
 ## dynamic iterate changes to foreach
-
 before:
-```
-<dynamic prepend="IN">
+```<dynamic prepend="IN">
    <iterate property="appAdminIDs" open="(" close=")" conjunction=",">
     #appAdminIDs[]#
   </iterate>
 </dynamic>`
 ```
-
 After:
-```
-IN
+
+```IN
 <foreach item="item" index="index" collection="appAdminIDs" open="(" separator="," close=")">
     #{item}
 </foreach>
 ```
-
 
 ## 'class' in resultMap changed to 'type'
 
