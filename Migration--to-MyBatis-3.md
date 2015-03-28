@@ -4,32 +4,32 @@
 *   All the type TypeAlias will be extracted tot  seperate _TypeAlias.text file by the converter. 
 New header:
 
-`<?xml version="1.0" encoding="UTF-8"?>`
-`<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"`
-        `"http://mybatis.org/dtd/mybatis-3-mapper.dtd">`
-`<mapper namespace="com.plateausystems.elms.AppAdmin">`
-`<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">`
+The ibatis header:
+```
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+```
+is changed to 
+```<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+```
 
-to 
-
-`<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">`
-
-
-`<sqlMap>` is changed to  `<mapper>`
+The root node `<sqlMap>` is changed to  `<mapper>`
 
 
-##<statement>
+##`<statement>`
 Change to use `<select>, <update>, <delete> `by inspecting the SQL inside
 
-## <select> useCache by default is true. 
-set useCache="false" for select <select>
+## `<select>` useCache by default is true 
+set useCache="false" for select <select> 
 
 ##parameterMap is still supported
 "class" attribute is changed to "type"
-
-`<parameterMap id="addAdminBookmarkMap" class="AdminBookmarkVO">`
-`to `
-`<parameterMap id="addAdminBookmarkMap" type="AdminBookmarkVO">`
+```
+<parameterMap id="addAdminBookmarkMap" class="AdminBookmarkVO">
+```
+to
+```
+<parameterMap id="addAdminBookmarkMap" type="AdminBookmarkVO">
+```
 
 
 ## parameterClass change to parameterType
@@ -41,44 +41,51 @@ set useCache="false" for select <select>
 ## dynamic iterate changes to foreach
 
 before:
-`<dynamic prepend="IN">`
-  `<iterate property="appAdminIDs" open="(" close=")" conjunction=",">`
-    `#appAdminIDs[]#`
-  `</iterate>`
-`</dynamic>`
+```
+<dynamic prepend="IN">
+   <iterate property="appAdminIDs" open="(" close=")" conjunction=",">
+    #appAdminIDs[]#
+  </iterate>
+</dynamic>`
+```
 
 After:
+```
+IN
+<foreach item="item" index="index" collection="appAdminIDs" open="(" separator="," close=")">
+    #{item}
+</foreach>
+```
 
-`IN`
-`<foreach item="item" index="index" collection="appAdminIDs" open="(" separator="," close=")">`
-    `#{item}`
-`</foreach>`
 
 ## 'class' in resultMap changed to 'type'
 
 new:
-`<resultMap type="AdminQuickCommand" id="adminQuickCommandsResult">`
+```
+<resultMap type="AdminQuickCommand" id="adminQuickCommandsResult">```
 
 
 ## groupBy in the resultMap.
-
-`<resultMap id="StudentCustomColResultMap" type="StudentVOX" groupBy="studentID">`
- `<result property="studentID" column="stud_id" jdbcType="VARCHAR"/>`
- `result property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap" />`
-`</resultMap>`
+```
+<resultMap id="StudentCustomColResultMap" type="StudentVOX" groupBy="studentID">
+ <result property="studentID" column="stud_id" jdbcType="VARCHAR"/>
+ result property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap" />
+</resultMap>
+```
 
 change to 
 
-`<resultMap id="StudentCustomColResultMap" type="StudentVOX">`
-   `<id property="studentID" column="stud_id" jdbcType="VARCHAR"/>`
-   `<collection property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap"/>`
-`</resultMap>`
+```
+<resultMap id="StudentCustomColResultMap" type="StudentVOX">
+   <id property="studentID" column="stud_id" jdbcType="VARCHAR"/>
+   <collection property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap"/>
+</resultMap>
+```
 
 
 ## Inline parameters
-`#value#`
-`is now:`
-`#{value}`
+`#value#` `is now:` `#{value}`
+`#domainID:VARCHAR#`  is  changed to    `#{domainID,jdbcType=VARCHAR}`
 
 ex:
 `#domainID:VARCHAR# --> #{domainID,jdbcType=VARCHAR}`
