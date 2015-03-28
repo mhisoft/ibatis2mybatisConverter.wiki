@@ -76,9 +76,9 @@ change to
 
 
 ## Inline parameters
-#value#
-is now:
-#{value}
+`#value#`
+`is now:`
+`#{value}`
 
 ex:
 `#domainID:VARCHAR# --> #{domainID,jdbcType=VARCHAR}`
