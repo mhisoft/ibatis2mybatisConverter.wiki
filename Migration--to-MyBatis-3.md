@@ -31,6 +31,29 @@ changed to
 ## parameterClass change to parameterType
 `parameterClass="map" changed to parameterType="map"`
 
+## dynamic `<isEqual>, <isNotEqual>, <isGreaterThan>, <isGreaterEqual>,<isLessEqual>`
+```
+<select id="dynamicGetAccountList" parameterClass="Account" resultMap="account-result" >
+  select * from ACCOUNT
+    <dynamic prepend="WHERE">
+      <isNotNull prepend="AND" property="FirstName">
+        ( ACC_FIRST_NAME = #FirstName#
+        <isNotNull prepend="OR" property="LastName">
+          ACC_LAST_NAME = #LastName#
+        </isNotNull>
+        )
+      </isNotNull>
+      <isNotNull prepend="AND" property="EmailAddress">
+        ACC_EMAIL like #EmailAddress#
+      </isNotNull>
+      <isGreaterThan prepend="AND" property="Id" compareValue="0">
+        ACC_ID = #Id#
+      </isGreaterThan>
+    </dynamic>
+  order by ACC_LAST_NAME
+</select>
+```
+
 ## dynamic iterate changes to "foreach"
 before:
 ```
