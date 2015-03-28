@@ -23,7 +23,10 @@ to
 `to`
 `</mapper>`
 
-## select useCache by default is true. 
+##<statement>
+Change to use <select>, <update>, <delete> by inspecting the SQL inside
+
+## <select> useCache by default is true. 
 set useCache="false" for select <select>
 
 ##parameterMap
@@ -33,7 +36,7 @@ set useCache="false" for select <select>
 `<parameterMap id="addAdminBookmarkMap" type="AdminBookmarkVO">`
 
 
-## parameterClass
+## parameterClass change to parameterType
 
 `parameterClass="map" changed to parameterType="map"`
 
@@ -55,10 +58,11 @@ After:
     `#{item}`
 `</foreach>`
 
-## result map class changed to type
+## 'class' in resultMap changed to 'type'
 
-<resultMap(.*)class="(.*)"
-<resultMap$1type="$2"
+new:
+`<resultMap type="AdminQuickCommand" id="adminQuickCommandsResult">`
+
 
 ## groupBy in the resultMap.
 
@@ -139,7 +143,7 @@ to
 
 
 
-procedure
+**Procedure**
 
 Result map looks like this:
 
