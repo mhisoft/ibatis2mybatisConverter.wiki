@@ -153,10 +153,10 @@ to
 
 
 
-**Procedure**
+##Procedure
 
 Result map looks like this:
-
+```
 <resultMap id="UserResult" type="User">
     <id property="userId" column="userId"/>
     <result property="firstName" column="firstName"/>
@@ -168,8 +168,8 @@ In your select statement, change the parameter type to java.util.Map.
     {call GetUsers(#{users, jdbcType=CURSOR, javaType=java.sql.ResultSet, mode=OUT, resultMap=UserResult})} 
 </select>
 
-
-
+```
+```
 <update id="someProcedure" statementType="CALLABLE">
     {call some procedure(
             #{someInParamA, mode=IN},
@@ -177,8 +177,10 @@ In your select statement, change the parameter type to java.util.Map.
             #{someOutParamA, javaType=Boolean, jdbcType=NUMERIC, mode=OUT },
             #{someOutParamB, javaType=Object, jdbcType=ARRAY, jdbcTypeName=SOMEJDBCTYPE, mode=OUT})}
 </update>
+```
 So to get the out parameters, it would look something like this.
-
+```
 mapper.getSomeProcedure(someBean);
 //out params populated on the object passed to the mapper :)
 String outA = bean.getSomeOutParamA();
+```
