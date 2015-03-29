@@ -239,37 +239,27 @@ changeto
     `AND title like #{title}`
   `</if>`
 
-##isNotNull 
-
-  `<isNotNull property="qualItemsAndReqThresholdDays">`
-to
-` <if test="qualItemsAndReqThresholdDays != null">`
-            
-` <isNull property="qualItemsAndReqThresholdDays">`
-to
-`<if test="qualItemsAndReqThresholdDays == null">`
-
-
 
 ##isPropertyAvailable
-`<isPropertyAvailable property="displayPriceType" >`
-`<![CDATA[ `
-`desc`
-`]]>`
-`</isPropertyAvailable>`
+```
+<isPropertyAvailable property="displayPriceType" >
+<![CDATA[ 
+desc
+]]>
+</isPropertyAvailable>
+```
+change to to
+```
+<if test="displayPriceType!=null">
+  <![CDATA[
+    desc
+   ]]>
+</if>
+```
 
-**to **
+##if test examples:
 
-
-`<if test="displayPriceType!=null">`
-   `<![CDATA[`
-    `desc`
-   `]]>`
-`</if>`
-
-
- <if test="_parameter.containsKey('clusterId')"> 
-
+'<if test="_parameter.containsKey('clusterId')"> '
 
 
 ##Procedure
