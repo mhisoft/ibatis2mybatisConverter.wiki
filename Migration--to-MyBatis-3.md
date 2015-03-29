@@ -33,26 +33,145 @@ changed to
 
 ## dynamic `<isEqual>, <isNotEqual>, <isGreaterThan>, <isGreaterEqual>,<isLessEqual>`
 ```
-<select id="dynamicGetAccountList" parameterClass="Account" resultMap="account-result" >
-  select * from ACCOUNT
-    <dynamic prepend="WHERE">
-      <isNotNull prepend="AND" property="FirstName">
-        ( ACC_FIRST_NAME = #FirstName#
-        <isNotNull prepend="OR" property="LastName">
-          ACC_LAST_NAME = #LastName#
-        </isNotNull>
-        )
-      </isNotNull>
-      <isNotNull prepend="AND" property="EmailAddress">
-        ACC_EMAIL like #EmailAddress#
-      </isNotNull>
-      <isGreaterThan prepend="AND" property="Id" compareValue="0">
-        ACC_ID = #Id#
-      </isGreaterThan>
-    </dynamic>
-  order by ACC_LAST_NAME
-</select>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN" "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+<sqlMap>
+    <select id="dynamicGetAccountList" parameterClass="Account" resultMap="account-result">
+        select * from ACCOUNT
+        <dynamic prepend="WHERE">
+            <isNotNull prepend="AND" property="FirstName" open="(" close=")">
+                ( ACC_FIRST_NAME = #FirstName#
+                <isNotNull prepend="OR" property="LastName">
+                    ACC_LAST_NAME = #LastName#
+                </isNotNull>
+                )
+            </isNotNull>
+            <isNotNull prepend="AND" property="EmailAddress">
+                ACC_EMAIL like #EmailAddress#
+            </isNotNull>
+            <isGreaterThan prepend="AND" property="Id" compareValue="0">
+                ACC_ID = #Id#
+            </isGreaterThan>
+
+            <isEqual prepend="AND" property="status" compareValue="Y">
+                MARRIED = ‘TRUE'
+            </isEqual>
+
+            <isNotEqual prepend="AND"
+                        property="status"
+                        compareValue="N">
+                MARRIED = ‘FALSE'
+            </isNotEqual>
+
+            <isGreaterThan prepend="AND"
+                           property="age"
+                           compareValue="18">
+                ADOLESCENT = ‘FALSE'
+            </isGreaterThan>
+
+            <isGreaterEqual prepend="AND"
+                            compareProperty="shoeSize"
+                            compareValue="12">
+                BIGFOOT = ‘TRUE'
+            </isGreaterEqual>
+
+            <isLessEqual prepend="AND"
+                         property="age"
+                         compareValue="18">
+                ADOLESCENT = ‘TRUE'
+            </isLessEqual>
+
+            <isPropertyAvailable property="id" >
+                ACCOUNT_ID=#id#
+            </isPropertyAvailable>
+
+            <isNotPropertyAvailable property="age" >
+                STATUS='New'
+            </isNotPropertyAvailable>
+
+            <isNull prepend="AND" property="order.id" >
+                ACCOUNT.ACCOUNT_ID = ORDER.ACCOUNT_ID(+)
+            </isNull>
+
+            <isNotEmpty property="firstName" >
+                LIMIT 0, 20
+            </isNotEmpty>
+
+            <isNotEmpty prepend="AND" property="firstName" >
+                FIRST_NAME LIKE '%$FirstName$%'
+            </isNotEmpty>
+
+        </dynamic>
+        order by ACC_LAST_NAME
+    </select>
+/sqlMap>
 ```
+after conversion:
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE mapper PUBLIC "http://mybatis.org/dtd/mybatis-3-mapper.dtd" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper>
+    <select id="dynamicGetAccountList" parameterType="Account" resultMap="account-result">
+        select * from ACCOUNT
+        WHERE
+        <if test="FirstName != null ">
+            ( AND ( ACC_FIRST_NAME = #{FirstName}
+            <if test="LastName != null ">
+                OR  ACC_LAST_NAME = #{LastName}
+            </if>
+            )
+            )</if>
+        <if test="EmailAddress != null ">
+            AND  ACC_EMAIL like #{EmailAddress}
+        </if>
+        <if test="Id &gt; 0">
+            AND  ACC_ID = #{Id}
+        </if>
+
+        <if test="status == Y">
+            AND  MARRIED = ‘TRUE'
+        </if>
+
+        <if test="status &lt;&gt; N">
+            AND  MARRIED = ‘FALSE'
+        </if>
+
+        <if test="age &gt; 18">
+            AND  ADOLESCENT = ‘FALSE'
+        </if>
+
+        <if test="shoeSize &gt;= 12">
+            AND  BIGFOOT = ‘TRUE'
+        </if>
+
+        <if test="age &lt; 18">
+            AND  ADOLESCENT = ‘TRUE'
+        </if>
+
+        <if test="id != null ">
+            ACCOUNT_ID=#{id}
+        </if>
+
+        <if test="age == null ">
+            STATUS='New'
+        </if>
+
+        <if test="order.id == null ">
+            AND  ACCOUNT.ACCOUNT_ID = ORDER.ACCOUNT_ID(+)
+        </if>
+
+        <if test=" firstName != null and firstName != '' ">
+            LIMIT 0, 20
+        </if>
+
+        <if test=" firstName != null and firstName != '' ">
+            AND  FIRST_NAME LIKE '%$FirstName$%'
+        </if>
+        order by ACC_LAST_NAME
+    </select>
+</mapper>
+```
+
 
 ## dynamic iterate changes to "foreach"
 before:
