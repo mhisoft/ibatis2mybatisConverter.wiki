@@ -282,7 +282,7 @@ change to to
 ```
 change to:
 ```
-<update id="getStudentCurriculumStatus" parameterMap="studentCurriculumStatusParamMap">
+<update id="getStudentCurriculumStatus" statementType="CALLABLE" parameterMap="studentCurriculumStatusParamMap">
 		{call pkg_student.stud_qual_status(?, ?, ?,?, ?, ?, ?)}
 </update>
 ```
