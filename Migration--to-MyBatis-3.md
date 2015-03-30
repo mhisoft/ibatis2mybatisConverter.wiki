@@ -17,7 +17,7 @@ The root node `<sqlMap>` is changed to  `<mapper>`
 
 
 ##`<statement>`
-Change to use `<select>, <update>, <delete> `by inspecting the SQL inside
+Change to use `<select>, <insert>, <update>, <delete> `by inspecting the SQL inside
 
 ## `<select>` useCache by default is true 
 set useCache="false" for select <select> 
