@@ -264,7 +264,31 @@ change to to
 
 ##Procedure
 
-Result map looks like this:
+```
+<parameterMap id="studentCurriculumStatusParamMap" type="map">
+	<parameter javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" property="studentID"/>
+	<parameter javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" property="curriculumID"/>
+	<parameter javaType="java.lang.String" jdbcType="VARCHAR" mode="IN" property="rootCurriculumID"/>
+	<parameter javaType="java.lang.String" jdbcType="VARCHAR" mode="OUT" property="curriculumStatus"/>
+	<parameter javaType="java.sql.Timestamp" jdbcType="DATE" mode="OUT" property="expirationDate"/>
+	<parameter javaType="java.lang.Integer" jdbcType="NUMERIC" mode="OUT" property="remainingDays"/>
+	<parameter javaType="java.sql.Timestamp" jdbcType="DATE" mode="OUT" property="nextActionDate"/>
+</parameterMap>
+
+
+ <procedure id="getStudentCurriculumStatus" parameterMap="studentCurriculumStatusParamMap">
+	        {call pkg_student.stud_qual_status(?, ?, ?,?, ?, ?, ?)}
+ </procedure>
+```
+change to:
+```
+<update id="getStudentCurriculumStatus" parameterMap="studentCurriculumStatusParamMap">
+		{call pkg_student.stud_qual_status(?, ?, ?,?, ?, ?, ?)}
+</update>
+```
+
+
+Other Exmaples
 ```
 <resultMap id="UserResult" type="User">
     <id property="userId" column="userId"/>
