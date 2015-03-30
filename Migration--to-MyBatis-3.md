@@ -212,6 +212,15 @@ change to
 </resultMap>
 ```
 
+###Use collections
+```
+ <result property="expectedValue" column="ATTR_EXPECTED_VALUE"/>	    
+	    <collection property="trdReturnValues" ofType="com.myorg.test.TestResultDetailReturnValue">
+	      <result property="id" column="X_TEST_RESULT_DETAIL_RV_ID"/>
+	      <result property="returnName" column="RETURN_NAME"/>
+	      <result property="returnValue" column="RETURN_VALUE"/> 
+	    </collection>
+```
 ## Inline parameters
 * `#value#` `is now:` `#{value}`
 * `#domainID:VARCHAR#`  is  changed to    `#{domainID,jdbcType=VARCHAR}`
