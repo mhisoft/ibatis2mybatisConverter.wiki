@@ -208,10 +208,62 @@ change to
 ```
 <resultMap id="StudentCustomColResultMap" type="StudentVOX">
    <id property="studentID" column="stud_id" jdbcType="VARCHAR"/>
-   <collection property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap"/>
+   <collection column="stud_id" property="studentCustomColumnList" resultMap="Student.StudentCustomColumnMap"/>
 </resultMap>
 ```
 
+another example
+
+convert 
+```
+  <resultMap extends="result_HomeCustomTileVO" groupBy="id" id="result_HomeCustomTileVOX" class="HomeCustomTileVOX">
+        <result property="homeCustomTileLocaleVOs" resultMap="GroupByExample.result_HomeCustomTileLocaleVO"/>
+    </resultMap>
+
+    <resultMap extends="result_CoverPageVOX" groupBy="coverPageID" id="result_CoverPageDataVOX" class="CoverPageDataVOX">
+        <result property="customTileVOXs" resultMap="GroupByExample.result_HomeCustomTileVOX"/>
+    </resultMap>
+```
+
+to
+
+```
+  <resultMap id="result_CoverPageVO" type="CoverPageVO">
+        <id column="COVER_PAGE_ID" jdbcType="VARCHAR" property="coverPageID"/>
+        <result column="LAYOUT_TYPE_ID" jdbcType="VARCHAR" property="layoutTypeID"/>
+        <result column="ACTIVE" jdbcType="boolean" property="active"/>
+        <result column="LAYOUT" jdbcType="CLOB" property="layout"/>
+        <result column="LST_UPD_USR" jdbcType="VARCHAR" property="lastUpdateUser"/>
+        <result column="LST_UPD_TSTMP" jdbcType="DATE" property="lastUpdateTimestamp"/>
+    </resultMap>
+
+    <resultMap extends="result_CoverPageVO" id="result_CoverPageVOX" type="CoverPageVOX">
+    </resultMap>
+  <resultMap id="result_HomeCustomTileVO" type="HomeCustomTileVO">
+        <id column="custom_tile_id" jdbcType="varchar" property="id"/>
+        <result column="description_labelID" jdbcType="varchar" property="description"/>
+        <result column="title_labelID" jdbcType="varchar" property="title"/>
+        <result column="content_labelID" jdbcType="varchar" property="content"/>
+        <result column="custom_tile_type" jdbcType="varchar" property="type"/>
+        <result column="custom_tile_name" jdbcType="varchar" property="name"/>
+        <result column="always_active" jdbcType="boolean" property="isAlwaysActive"/>
+        <result column="active_start_date" jdbcType="date" property="activeStartDate"/>
+        <result column="active_end_date" jdbcType="date" property="activeEndDate"/>
+        <result column="COLUMN_SIZE" jdbcType="NUMERIC" property="columnSize"/>
+        <result column="ROW_SIZE" jdbcType="NUMERIC" property="rowSize"/>
+    </resultMap>
+
+    <resultMap extends="result_HomeCustomTileVO" id="result_HomeCustomTileVOX" type="HomeCustomTileVOX">
+        <!--groupbBy id-->
+        <collection column="custom_tile_id" property="homeCustomTileLocaleVOs" resultMap="GroupByExample.result_HomeCustomTileLocaleVO"/>
+    </resultMap>
+
+    <resultMap extends="result_CoverPageVOX" id="result_CoverPageDataVOX" type="CoverPageDataVOX">
+        <!--groupbBy coverPageID-->
+        <collection column="COVER_PAGE_ID" property="customTileVOXs" resultMap="GroupByExample.result_HomeCustomTileVOX"/>
+    </resultMap>
+
+```
 ### Use collections
 ```
  <result property="expectedValue" column="ATTR_EXPECTED_VALUE"/>	    
